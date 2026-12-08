@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dfqfwfovm3fft"]
+
+[ext_resource type="Texture2D" uid="uid://drim30hpflpmb" path="res://assets/dj interface.png" id="1_la7xf"]
+[ext_resource type="FontFile" uid="uid://bvebckbs6o43j" path="res://assets/VCR_OSD_MONO_1.001.ttf" id="2_17e0y"]
+[ext_resource type="Texture2D" uid="uid://btbrjnuabs4ss" path="res://assets/skip sony.png" id="3_renan"]
+[ext_resource type="Shader" uid="uid://b4xg7dxg56nwh" path="res://main.gdshader" id="3_u4i0p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b3gwa"]
+font = ExtResource("2_17e0y")
+font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_renan"]
+shader = ExtResource("3_u4i0p")
+shader_parameter/curvature = 0.0
+shader_parameter/scanline_strength = 0.08
+shader_parameter/scanline_count = 600.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.0
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.6
+shader_parameter/vignette_strength = 0.0
+shader_parameter/brightness = 0.8
+shader_parameter/flicker = 0.0
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[node name="secondary" type="Node2D" unique_id=1546311417]
+
+[node name="DjInterface" type="Sprite2D" parent="." unique_id=925275825]
+position = Vector2(575.22217, 324)
+scale = Vector2(7.177777, 7.1777773)
+texture = ExtResource("1_la7xf")
+
+[node name="stickyNote" type="Control" parent="." unique_id=622490421]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="stickyNote" unique_id=789600506]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 488.0
+offset_right = 675.0
+offset_bottom = 597.0
+text = "skip
+button
+to skip
+tis song"
+label_settings = SubResource("LabelSettings_b3gwa")
+
+[node name="SkipSony" type="Sprite2D" parent="stickyNote" unique_id=2100685099]
+position = Vector2(931.00006, 378)
+scale = Vector2(7.6093802, 7.6093802)
+texture = ExtResource("3_renan")
+
+[node name="crt" type="CanvasLayer" parent="." unique_id=1826227241]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="crt" unique_id=158911149]
+material = SubResource("ShaderMaterial_renan")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

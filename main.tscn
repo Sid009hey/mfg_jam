@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://hxglj0ga8jal"]
+
+[ext_resource type="Script" uid="uid://8hhmm75o7a13" path="res://main.gd" id="1_efxa6"]
+[ext_resource type="PackedScene" uid="uid://b5t5fgdl6sicp" path="res://tileset.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c2sl8d8g11bk2" path="res://player.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bn5nsmao4d0a6" path="res://npc_white.tscn" id="3_h2yge"]
+[ext_resource type="Shader" uid="uid://b4xg7dxg56nwh" path="res://main.gdshader" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dp2gwnovr5qtc" path="res://control.tscn" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://d2xpea6hw882e" path="res://assets/exclam.png" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b2vdscwg2vtp1" path="res://POINTSBOARD.tscn" id="7_272bh"]
+[ext_resource type="Script" uid="uid://c2ctbymvqjvn8" path="res://roundTimer.gd" id="8_5vw27"]
+[ext_resource type="FontFile" uid="uid://bvebckbs6o43j" path="res://assets/VCR_OSD_MONO_1.001.ttf" id="8_kek77"]
+[ext_resource type="Texture2D" uid="uid://baealda2qcs2y" path="res://assets/popscreen.png" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://1k77lg2m3eg4" path="res://resetscreens.gd" id="12_dg77c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
+atlas = ExtResource("5_lquwl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("5_lquwl")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("5_lquwl")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b3gwa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mycd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
+shader = ExtResource("4_1bvp3")
+shader_parameter/curvature = 0.0
+shader_parameter/scanline_strength = 0.08
+shader_parameter/scanline_count = 600.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.0
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.6
+shader_parameter/vignette_strength = 0.0
+shader_parameter/brightness = 1.0
+shader_parameter/flicker = 0.0
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4c57u"]
+font = ExtResource("8_kek77")
+font_size = 45
+font_color = Color(0.81960785, 0, 0.3647059, 1)
+
+[node name="main" type="Node2D" unique_id=1038496485]
+script = ExtResource("1_efxa6")
+
+[node name="tiles" parent="." unique_id=1733718274 instance=ExtResource("1_ig7tw")]
+position = Vector2(-45, -2)
+
+[node name="Node2D" parent="tiles" unique_id=346489444 instance=ExtResource("2_0xm2m")]
+position = Vector2(268, 144)
+
+[node name="npc_white" parent="tiles" unique_id=1183617970 instance=ExtResource("3_h2yge")]
+position = Vector2(155, 122)
+
+[node name="control" parent="tiles" unique_id=2087602430 instance=ExtResource("5_7mycd")]
+position = Vector2(161, 107)
+scale = Vector2(0.3, 0.3)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1584419952]
+position = Vector2(310, 125.31316)
+scale = Vector2(1.0391451, 0.9570725)
+sprite_frames = SubResource("SpriteFrames_b3gwa")
+autoplay = "default"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1810908275]
+position = Vector2(191, 109)
+zoom = Vector2(3, 3)
+
+[node name="pointsb" parent="." unique_id=1458607757 instance=ExtResource("7_272bh")]
+position = Vector2(275, 5)
+scale = Vector2(0.3, 0.3)
+
+[node name="roundbar" type="ProgressBar" parent="." unique_id=499461291]
+modulate = Color(0, 0.6510448, 0.36574665, 1)
+texture_filter = 1
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 111.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.90209734, 0.112928756, 0.30716512, 1)
+theme_override_colors/font_outline_color = Color(0.49371678, 0.3497321, 0.16688254, 1)
+theme_override_fonts/font = ExtResource("8_kek77")
+theme_override_font_sizes/font_size = 23
+script = ExtResource("8_5vw27")
+
+[node name="crt" type="CanvasLayer" parent="." unique_id=1832598538]
+
+[node name="ColorRect" type="ColorRect" parent="crt" unique_id=623980461]
+material = SubResource("ShaderMaterial_272bh")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="resetscreens" type="Sprite2D" parent="." unique_id=173345256]
+visible = false
+position = Vector2(200, 55)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("10_4c57u")
+script = ExtResource("12_dg77c")
+
+[node name="Label" type="Label" parent="resetscreens" unique_id=1122065939]
+offset_left = -42.0
+offset_top = -20.0
+offset_right = 37.0
+offset_bottom = 20.0
+text = "DIE"
+label_settings = SubResource("LabelSettings_4c57u")

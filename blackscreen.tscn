@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://cxflmnsv2ljna"]
+
+[ext_resource type="Texture2D" uid="uid://c8t3v7fbcwx22" path="res://assets/blackscreen.png" id="1_omu7o"]
+[ext_resource type="Texture2D" uid="uid://c3f4ucpshuh8m" path="res://assets/crank that.png" id="2_bc3mx"]
+[ext_resource type="LabelSettings" uid="uid://hhx71tyiwesq" path="res://new_label_settings.tres" id="3_b0v8v"]
+[ext_resource type="Script" uid="uid://trhe5c0uoebe" path="res://bsscores.gd" id="3_b2a50"]
+[ext_resource type="Texture2D" uid="uid://cig4y66m514f3" path="res://assets/ears.png" id="4_2ngtc"]
+[ext_resource type="FontFile" uid="uid://bvebckbs6o43j" path="res://assets/VCR_OSD_MONO_1.001.ttf" id="5_b2a50"]
+[ext_resource type="Texture2D" uid="uid://btbrjnuabs4ss" path="res://assets/skip sony.png" id="6_b0v8v"]
+[ext_resource type="Script" uid="uid://objvxbw8apql" path="res://bssc.gd" id="7_2ngtc"]
+[ext_resource type="LabelSettings" uid="uid://bm0hxsrnrbcrt" path="res://altras.tres" id="9_ilnjn"]
+[ext_resource type="Shader" uid="uid://b4xg7dxg56nwh" path="res://main.gdshader" id="10_63t6u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ilnjn"]
+font = ExtResource("5_b2a50")
+font_size = 82
+outline_size = 18
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ngtc"]
+font = ExtResource("5_b2a50")
+font_size = 80
+outline_size = 18
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3gwa"]
+size = Vector2(15.7894535, 15.368429)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hqwx3"]
+shader = ExtResource("10_63t6u")
+shader_parameter/curvature = 0.0
+shader_parameter/scanline_strength = 0.08
+shader_parameter/scanline_count = 600.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.0
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.6
+shader_parameter/vignette_strength = 0.0
+shader_parameter/brightness = 1.0
+shader_parameter/flicker = 0.0
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[node name="blackscreen" type="Node2D" unique_id=1787396029]
+
+[node name="Blackscreen" type="Sprite2D" parent="." unique_id=1652346723]
+position = Vector2(554.61115, 328.5)
+scale = Vector2(7.4576383, 7.299999)
+texture = ExtResource("1_omu7o")
+
+[node name="CrankThat" type="Sprite2D" parent="." unique_id=95026344]
+position = Vector2(369, 381)
+scale = Vector2(0.89687496, 0.89687496)
+texture = ExtResource("2_bc3mx")
+
+[node name="Control" type="Control" parent="." unique_id=908204179]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_b2a50")
+
+[node name="ROUND SCORE" type="Label" parent="Control" unique_id=950267242]
+layout_mode = 0
+offset_left = 664.0
+offset_top = 209.0
+offset_right = 796.0
+offset_bottom = 292.0
+text = "total
+score"
+label_settings = ExtResource("3_b0v8v")
+
+[node name="round number" type="Label" parent="Control" unique_id=673724525]
+layout_mode = 0
+offset_left = 679.0
+offset_top = 362.0
+offset_right = 811.0
+offset_bottom = 445.0
+text = "round
+no"
+label_settings = ExtResource("3_b0v8v")
+
+[node name="Ears" type="Sprite2D" parent="Control" unique_id=1997448778]
+position = Vector2(627, 255)
+scale = Vector2(3.34375, 3.34375)
+texture = ExtResource("4_2ngtc")
+
+[node name="Ears2" type="Sprite2D" parent="Control" unique_id=1500881782]
+position = Vector2(632, 414)
+scale = Vector2(3.34375, 3.34375)
+texture = ExtResource("4_2ngtc")
+
+[node name="score_ear" type="Label" parent="Control" unique_id=1203959937]
+layout_mode = 0
+offset_left = 813.0
+offset_top = 213.0
+offset_right = 909.0
+offset_bottom = 286.0
+text = "99"
+label_settings = SubResource("LabelSettings_ilnjn")
+
+[node name="score2" type="Label" parent="Control" unique_id=1988196823]
+layout_mode = 0
+offset_left = 821.0
+offset_top = 370.0
+offset_right = 927.0
+offset_bottom = 449.0
+text = "1"
+label_settings = SubResource("LabelSettings_2ngtc")
+
+[node name="SkipSony" type="Sprite2D" parent="Control" unique_id=954498695]
+position = Vector2(890, 496)
+scale = Vector2(4.7500024, 4.7500024)
+texture = ExtResource("6_b0v8v")
+script = ExtResource("7_2ngtc")
+
+[node name="Area2D" type="Area2D" parent="Control/SkipSony" unique_id=991889963]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/SkipSony/Area2D" unique_id=674985927]
+position = Vector2(-0.105270386, -0.10526276)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_b3gwa")
+
+[node name="Label" type="Label" parent="." unique_id=77454576]
+offset_left = 82.0
+offset_top = 25.0
+offset_right = 1085.0
+offset_bottom = 92.0
+text = "jump around with arrows & spacebar for a SECRET party score
+               which gets added to total"
+label_settings = ExtResource("9_ilnjn")
+
+[node name="Label2" type="Label" parent="." unique_id=1770019395]
+offset_left = 64.0
+offset_top = 573.0
+offset_right = 1084.0
+offset_bottom = 640.0
+text = "    the spacebar grants more points than arrow mashing
+one correct QTE gives you 10 points, but an incorrect one..."
+label_settings = ExtResource("9_ilnjn")
+
+[node name="crt" type="CanvasLayer" parent="." unique_id=674155836]
+
+[node name="ColorRect" type="ColorRect" parent="crt" unique_id=1325368513]
+material = SubResource("ShaderMaterial_hqwx3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="input_event" from="Control/SkipSony/Area2D" to="Control/SkipSony" method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Control/SkipSony/Area2D" to="Control/SkipSony" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Control/SkipSony/Area2D" to="Control/SkipSony" method="_on_area_2d_mouse_exited"]

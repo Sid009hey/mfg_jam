@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c2sl8d8g11bk2"]
+
+[ext_resource type="Texture2D" uid="uid://c2x2qriwa61a4" path="res://assets/bussyboy.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dgyaroqr8d17v" path="res://character_body_2d.gd" id="1_onrkg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b3gwa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}],
+"loop": 1,
+"name": &"idles",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3gwa"]
+size = Vector2(6.2135916, 10.563106)
+
+[node name="Node2D" type="Node2D" unique_id=346489444]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1834141126]
+position = Vector2(11, 20)
+scale = Vector2(3.21875, 3.21875)
+script = ExtResource("1_onrkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1049116195]
+position = Vector2(-0.27184385, -1.5922338)
+scale = Vector2(0.4247573, 0.4247573)
+sprite_frames = SubResource("SpriteFrames_b3gwa")
+animation = &"idles"
+autoplay = "idles"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1840944864]
+position = Vector2(0, -0.93204117)
+shape = SubResource("RectangleShape2D_b3gwa")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d0pajtm82ycvt"]
+
+[ext_resource type="Texture2D" uid="uid://c51cb00e55it5" path="res://assets/betterwindow.png" id="1_eo6mt"]
+[ext_resource type="Texture2D" uid="uid://c3f4ucpshuh8m" path="res://assets/crank that.png" id="2_dxpo2"]
+[ext_resource type="LabelSettings" uid="uid://hhx71tyiwesq" path="res://new_label_settings.tres" id="3_up8jy"]
+
+[node name="CTscreen" type="Node2D" unique_id=820361208]
+
+[node name="Betterwindow" type="Sprite2D" parent="." unique_id=885108933]
+position = Vector2(603, 308)
+scale = Vector2(3.188143, 3.1058595)
+texture = ExtResource("1_eo6mt")
+
+[node name="CrankThat" type="Sprite2D" parent="." unique_id=1811593429]
+position = Vector2(593, 215)
+scale = Vector2(0.9124997, 0.7329315)
+texture = ExtResource("2_dxpo2")
+
+[node name="resultCtrl" type="Control" parent="." unique_id=844778603]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="resultCtrl" unique_id=1845075513]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 333.0
+offset_right = 794.0
+offset_bottom = 464.0
+text = "ROUND
+COMPLETE"
+label_settings = ExtResource("3_up8jy")

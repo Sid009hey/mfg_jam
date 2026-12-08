@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b2vdscwg2vtp1"]
+
+[ext_resource type="Texture2D" uid="uid://dqoeay2gikt6r" path="res://assets/board.png" id="1_ne5j6"]
+[ext_resource type="Texture2D" uid="uid://cig4y66m514f3" path="res://assets/ears.png" id="2_6s0c7"]
+[ext_resource type="Script" uid="uid://dg2jjfqw3kxad" path="res://pb.gd" id="3_6s0c7"]
+[ext_resource type="FontFile" uid="uid://bvebckbs6o43j" path="res://assets/VCR_OSD_MONO_1.001.ttf" id="3_lfs22"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b3gwa"]
+font = ExtResource("3_lfs22")
+font_size = 93
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6s0c7"]
+font = ExtResource("3_lfs22")
+font_size = 51
+font_color = Color(0, 0, 0, 1)
+
+[node name="pointsb" type="Node2D" unique_id=1458607757]
+
+[node name="Board" type="Sprite2D" parent="." unique_id=1883287474]
+position = Vector2(169, 118)
+scale = Vector2(11.390626, 11.390626)
+texture = ExtResource("1_ne5j6")
+
+[node name="Ears" type="Sprite2D" parent="." unique_id=1431624654]
+position = Vector2(52, 109.99999)
+scale = Vector2(2.8593748, 2.8593748)
+texture = ExtResource("2_6s0c7")
+
+[node name="Control" type="Control" parent="." unique_id=1493076257]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_6s0c7")
+
+[node name="Label" type="Label" parent="Control" unique_id=399642950]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 52.0
+offset_right = 200.0
+offset_bottom = 134.0
+text = "00"
+label_settings = SubResource("LabelSettings_b3gwa")
+
+[node name="roundmarker" type="Label" parent="Control" unique_id=547435649]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 240.0
+offset_right = 423.0
+offset_bottom = 333.0
+text = "ROUND
+10/11"
+label_settings = SubResource("LabelSettings_6s0c7")

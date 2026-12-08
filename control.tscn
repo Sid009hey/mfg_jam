@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dp2gwnovr5qtc"]
+
+[ext_resource type="FontFile" uid="uid://bvebckbs6o43j" path="res://assets/VCR_OSD_MONO_1.001.ttf" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://bei5kx6dx418u" path="res://control.gd" id="1_62e2m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vruu2"]
+font = ExtResource("1_0fbet")
+font_size = 48
+font_color = Color(1, 0.33415666, 0.28147393, 1)
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_q0fn1"]
+font = ExtResource("1_0fbet")
+font_size = 48
+font_color = Color(0.4010465, 0.6057523, 0.41528225, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Node2D" type="Node2D" unique_id=2087602430]
+
+[node name="Control" type="Control" parent="." unique_id=1438256326]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_62e2m")
+
+[node name="low" type="Label" parent="Control" unique_id=341974377]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "LOW"
+label_settings = SubResource("LabelSettings_vruu2")
+
+[node name="high" type="Label" parent="Control" unique_id=1050736106]
+layout_mode = 0
+offset_left = -79.0
+offset_right = 146.0
+offset_bottom = 43.0
+text = "CRANK IT"
+label_settings = SubResource("LabelSettings_q0fn1")
